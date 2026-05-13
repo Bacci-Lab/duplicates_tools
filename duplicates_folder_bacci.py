@@ -186,8 +186,8 @@ for group in final_groups:
     different_tseries = len(basenames) > 1 and any(is_tseries) and \
         ( (all(is_tseries) and len(set([b.split("-")[1] for b in basenames])) > 1 )  or not all(is_tseries) )
     
-    #if not large_group and any(has_parent) and not different_tseries:
-    if any(has_parent) and not different_tseries:
+    if not large_group and any(has_parent) and not different_tseries:
+    #if any(has_parent) and not different_tseries:
         final_groups_clean.append(group)
 
 #%% Step 7: Write output (with file differences)
@@ -313,8 +313,6 @@ with open(output_file, "w") as out:
         # Compare others against reference
         for folder in group[1:]:
             current_files = list_files(os.path.join(server_path, folder))
-
-            print(folder)
 
             missing, extra = compare_folders(ref_files, current_files, reference, folder)
 

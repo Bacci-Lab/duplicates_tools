@@ -306,8 +306,6 @@ with open(output_file, "w") as out:
         for folder in group[1:]:
             current_files = list_files(os.path.join(server_path, folder))
 
-            print(folder)
-
             missing, extra = compare_folders(ref_files, current_files, reference, folder)
 
             numerous_missing = len(missing) > 30
